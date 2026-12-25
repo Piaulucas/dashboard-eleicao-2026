@@ -10,6 +10,8 @@ A primeira versão surgiu em cerca de **10 minutos**, logo após o início da ap
 
 > Projeto independente, sem vínculo com o TSE nem com qualquer campanha. Apenas o TSE divulga o resultado oficial. As caricaturas foram geradas com IA. O visual partidário (vermelho do 13, verde e amarelo do 22) é um exercício de design de interface.
 
+> **Apuração encerrada:** desde 24/12/2026 o painel lê uma cópia dos resultados finais do TSE (e dos mapas do IBGE) guardada em `dados/`, sem consultar as APIs. O gráfico de evolução ficou oculto. As menções a atualização ao vivo abaixo descrevem o período da apuração.
+
 ## O que ele faz
 
 **1º e 2º turno.** Uma chave no topo alterna entre os dois turnos, cada um com **Presidente** e **Governador**.

@@ -208,7 +208,7 @@ svg{width:100%;height:auto;display:block}
     <div>
       <h1 id="h1">Apuração · 2º turno 2026</h1>
       <div class="leadtxt" id="leadtxt"></div>
-      <div class="sub">Fonte: API oficial de divulgação de resultados do TSE (resultados.tse.jus.br). Dados parciais até 100% das seções totalizadas.</div>
+      <div class="sub">Fonte: resultados finais divulgados pelo TSE (resultados.tse.jus.br), em cópia guardada em 24/12/2026.</div>
     </div>
     <div class="badge13" id="badge" aria-label="Número do candidato líder">13<small>★</small></div>
   </div>
@@ -227,7 +227,7 @@ svg{width:100%;height:auto;display:block}
   <div class="legend" id="maplegend"></div>
   <div class="chartbox mapwrap" id="mapbox"><svg class="map" id="map" viewBox="0 0 600 600" role="group" aria-label="Mapa do Brasil. Cada estado é um botão com o resultado local"></svg><div class="tip" id="maptip"></div></div>
 </section>
-<section class="card" id="chartCard"><h2>Evolução do percentual de votos válidos</h2>
+<section class="card" id="chartCard" style="display:none"><!-- oculto: apuração encerrada, sem novos pontos --><h2>Evolução do percentual de votos válidos</h2>
   <div class="legend" id="legend"></div>
   <div class="chartbox" id="chartbox"><svg id="chart" viewBox="0 0 700 220" role="img" aria-label="Evolução do percentual"></svg><div class="tip" id="tip"></div></div>
   <p class="note" id="chartSummary"></p>
@@ -238,13 +238,13 @@ svg{width:100%;height:auto;display:block}
   <p class="note">O total do Brasil e os arquivos de cada estado são publicados pelo TSE em momentos diferentes, então a soma dos estados pode não bater com o total nacional enquanto a apuração avança.</p>
 </section>
 <p class="credit">Projeto de autoria de <b>Lucas Piau</b></p>
-<p class="foot">Fonte: API oficial de divulgação de resultados do TSE (resultados.tse.jus.br). Os números são parciais e podem mudar até a totalização final; apenas o TSE divulga o resultado oficial. Projeto independente, sem vínculo com o TSE. Caricaturas geradas com IA.</p>
+<p class="foot">Fonte: resultados divulgados pelo TSE (resultados.tse.jus.br), em cópia guardada em 24/12/2026; retificações posteriores não aparecem aqui. Apenas o TSE divulga o resultado oficial. Projeto independente, sem vínculo com o TSE. Caricaturas geradas com IA.</p>
 </div>
 <div id="toasts" aria-live="polite"></div>
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-label="Vencedor da eleição"></div>
 
 <script>
-const BASE='https://resultados.tse.jus.br/oficial/ele2026';
+const BASE='dados'; // cópia local dos arquivos finais do TSE (ele2026), guardada em 24/12/2026
 const POLL=60; // a API tem cache de ~50s
 const UFS=['ac','al','ap','am','ba','ce','df','es','go','ma','mt','ms','mg','pa','pb','pr','pe','pi','rj','rn','rs','ro','rr','sc','sp','se','to'];
 /* regiões do país (IBGE); "Exterior" fica à parte */
@@ -725,9 +725,9 @@ function sel(){try{sessionStorage.setItem('sel',JSON.stringify({k:state.k,uf:sta
 
 
 /* ---------- mapa (malha de estados do IBGE) ---------- */
-const IBGE='https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF';
+const IBGE='dados/ibge/estados.json';
 const UFCOD={11:'ro',12:'ac',13:'am',14:'rr',15:'pa',16:'ap',17:'to',21:'ma',22:'pi',23:'ce',24:'rn',25:'pb',26:'pe',27:'al',28:'se',29:'ba',31:'mg',32:'es',33:'rj',35:'sp',41:'pr',42:'sc',43:'rs',50:'ms',51:'mt',52:'go',53:'df'};
-const IBGE_REG='https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=regiao';
+const IBGE_REG='dados/ibge/regioes.json';
 const REGNOME={1:'Norte',2:'Nordeste',3:'Sudeste',4:'Sul',5:'Centro-Oeste'};
 let GEO=null,geoErr=false;
 async function loadGeo(){
